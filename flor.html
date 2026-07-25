@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8" />
+        <link rel="stylesheet" href="css/style2.css">
+    
+        <title>Flor</title>
+        <style>
+     canvas {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0; 
+    
+}
+.container, .nueva-figura {
+            pointer-events: auto; 
+        }
+
+#movingImage {
+  position: absolute;
+  z-index: -1;
+  
+}
+
+        </style>
+    </head>
+    
+    <body>
+
+        
+        <div class="container">
+            <div class="glass">
+            </div>
+         
+
+
+            <div class="thorns">
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+            <div class="leaves">
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+            <div class="petals">
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+            <div class="deadPetals">
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </div>
+
+        <div class="nueva-figura">
+            <h1 class="texto">
+            
+                
+                "La vida está hecha de días que no significan nada, y de momentos que significan todo."
+                
+            </h1>
+
+
+        </div> 
+        
+        <canvas id="estrellas"></canvas> <img id="movingImage" src="Kitty.png" width="350" height="350">
+        <div class="reproductor">
+
+            <button class="contact100-form-btn" id="enviar" onmousedown="sonido.play()">
+                💿
+            </button>
+               <input type="range" min="0" max="1" step="0.1" id="volumen"> 
+
+
+        </div>
+
+        <script>
+            
+            const movingImage = document.getElementById('movingImage');
+const screenWidth = window.innerWidth;
+const screenHeight = window.innerHeight;
+
+let x = screenWidth - movingImage.width;
+let y = screenHeight / 2 - movingImage.height / 2;
+let dx = 0.2; 
+let dy = 0.2; 
+
+function moveImage() {
+            x += dx;
+            y += dy;
+
+          
+            if (x + movingImage.width > screenWidth || x < 0) {
+                dx = -dx;
+            }
+            if (y + movingImage.height > screenHeight || y < 0) {
+                dy = -dy;
+            }
+
+            const circle = document.querySelector('.glass');
+            const circleRect = circle.getBoundingClientRect();
+            const circleCenterX = circleRect.left + circleRect.width / 2;
+            const circleCenterY = circleRect.top + circleRect.height / 2;
+            const distXCircle = Math.abs(x + movingImage.width / 2 - circleCenterX);
+            const distYCircle = Math.abs(y + movingImage.height / 2 - circleCenterY);
+            const distanceCircle = Math.sqrt(distXCircle * distXCircle + distYCircle * distYCircle);
+            const radius = circleRect.width / 2;
+
+            if (distanceCircle < radius + movingImage.width / 2) {
+                dx = -dx;
+                dy = -dy;
+            }
+
+
+
+           
+            const square = document.querySelector('.nueva-figura');
+            const squareRect = square.getBoundingClientRect();
+
+            if (x + movingImage.width > squareRect.left && x < squareRect.right && y + movingImage.height > squareRect.top && y < squareRect.bottom) {
+                dx = -dx;
+                dy = -dy;
+            }
+
+
+            movingImage.style.left = x + 'px';
+            movingImage.style.top = y + 'px';
+
+            requestAnimationFrame(moveImage);
+        }
+
+moveImage(); 
+
+
+window.addEventListener('resize', function() {
+  screenWidth = window.innerWidth;
+  screenHeight = window.innerHeight;
+
+  
+  x = 0;
+  y = 0;
+  movingImage.style.left = x + 'px';
+  movingImage.style.top = y + 'px';
+});
+
+
+        let ultimoMovimiento = 0; 
+        const intervalo = 50; 
+
+        document.addEventListener('mousemove', function(e) {
+    const ahora = Date.now();
+
+    if (ahora - ultimoMovimiento < intervalo) {
+        return;
+    }
+
+    ultimoMovimiento = ahora;
+
+ 
+    let x = e.clientX;
+    let y = e.clientY;
+
+   
+    const rect = document.querySelector('.nueva-figura').getBoundingClientRect();
+
+ 
+    if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
+        return; 
+    }
+
+    let heart = document.createElement('span');
+
+    heart.style.position = 'absolute';
+    heart.style.left = x + 'px';
+    heart.style.top = y + 'px';
+
+    let size = Math.random() * 80;
+    heart.style.width = 20 + size + 'px';
+    heart.style.height = 20 + size + 'px';
+
+    let transformValue = Math.random() * 360;
+    heart.style.transform = 'rotate(' + transformValue + 'deg)';
+
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+        heart.remove();
+    }, 1000);
+            })
+
+            </script>
+     
+     
+          
+          <script src="main2.js"></script> 
+          
+          
+    </body>
+
+    </html>

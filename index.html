@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Indie+Flower&display=swap" rel="stylesheet">
+    
+<title>Inicio</title>
+
+<style>
+body {
+    background-color: #111;
+    margin: 0;
+    overflow: hidden; 
+}
+
+canvas {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0; 
+}
+
+#neon-text {    
+    position: absolute; 
+    top: 27%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #e598f9; 
+    font-family: "Indie Flower", serif;
+    font-size: 9em;
+    text-align: center;
+    z-index: 1;
+    text-shadow: 
+        0 0 10px  #FF00FF,
+        0 0 20px  #FF00FF,
+        0 0 30px  #FF00FF; 
+    animation: neon-glow 6s ease-in-out infinite alternate; 
+    transition: filter 0.5s ease-in-out;    
+}
+
+@keyframes neon-glow {
+    0% {
+        text-shadow: 
+            0 0 5px  #FF00FF,
+            0 0 10px #FF00FF;
+        filter: brightness(1); 
+    }
+    100% {
+        text-shadow: 
+            0 0 10px #FF00FF,
+            0 0 20px #FF00FF,
+            0 0 30px #FF00FF; 
+        filter: brightness(1.5); 
+    }
+}
+
+
+.boton-emoji {    
+    z-index: 2; 
+    position: absolute; 
+    top: 45%;
+    left: 50%; 
+    transform: translateX(-50%); 
+    font-size: 5em; 
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: #8A2BE2;
+    text-shadow: 
+        0 0 10px #7DF9FF, 
+        0 0 20px #7DF9FF,
+        0 0 30px #7DF9FF;   
+            
+        transition: all 0.6s ease;           
+}
+
+.boton-emoji:hover {    
+    text-shadow: 
+        0 0 20px #ff00ff,
+        0 0 30px #ff00ff,
+        0 0 40px #ff00ff;    
+        transform: scale(1.38) translateX(-35%);
+}
+</style>
+</head>
+<body>
+
+    <canvas id="estrellas"></canvas>
+    <h1 id="neon-text">Pícale aquí</h1>
+  
+    <button class="boton-emoji" onclick="window.location.href='flor.html'">🩵</button>
+    
+    <script src="main.js"></script> 
+</body>
+</html>
